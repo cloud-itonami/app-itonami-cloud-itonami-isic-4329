@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-432-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4329",
+  "ontologySha256": "a68da7a106ef1d809ac9e57ae22b4af21a58b97097307edae41b916e94ba182b",
+  "ontologyMetadataSha256": "bd5bf0ec03a50598203d5cb6ab14986709150731906ed50d586df4698ca67e6c",
+  "sdkTreeSha256": "bee2e8b11f8bf8802ef3c44b553a823c936f8f4be5f93c7f0e84d7e7bb9c7509",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8bda6127b70bd45539ddd07070fca2790cf47b93b4db20f8f42f9fc91d7688d2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f3c724a378c9d256648d37fd05ede29244bd2f5890bea69c9e1d0dcaa8ed04af"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f8a3af630d53b41c067ccad1defa5ffb8f3c375c2144f532f8a86aa1df38e877"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceInstallationPhase.ts",
+      "sha256": "32270bb4df3695b8cdc60df318a0e3812563830f1df55dec674067c44fc78291"
+    },
+    {
+      "path": "sdk/ontology/actions/approveFallProtectionPlan.ts",
+      "sha256": "5dd1899e7c5e97e4d140e90aa3c29df5d13f1903dcdbe7e8831a13e7ca0a947f"
+    },
+    {
+      "path": "sdk/ontology/actions/generateAdvisorProposal.ts",
+      "sha256": "7c6b840ea517b0c6094f79f1775e730b87dc317d092adf8c01545091a293f4bc"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseUnresolvedConcern.ts",
+      "sha256": "56b6cab6cf5d23dfec78352340ae2d46d89934e86fa13ce3fd8f5c335804929c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHazmatSurvey.ts",
+      "sha256": "dd915e85ea01838aed3e690444e14b429e7cbac8724e021f840adebfeaa65303"
+    },
+    {
+      "path": "sdk/ontology/actions/registerInstallationProject.ts",
+      "sha256": "b25bdf34b2ab6437f4415f25b3cca3aa58c177fa5794d4183d1bc717e973509d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8bffd763e3a63d32128f4b6b1412dda1930ff57e7f23f4863964c7b41ff6771f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "84af321fd4fd70d68f9c3dcbc777cb4ca23cd3cd0aee3470d4184509d9a0e298"
+    },
+    {
+      "path": "sdk/ontology/objects/FallProtectionPlan.ts",
+      "sha256": "16ab40c0ce3cf8c4809943f670e15fee53cbe5a9be7807944d2158f75d62d19c"
+    },
+    {
+      "path": "sdk/ontology/objects/HazmatSurvey.ts",
+      "sha256": "9757ee3f46eb0f5de80faef6418d4762e06f7554afeec9926ff07e8f048227b4"
+    },
+    {
+      "path": "sdk/ontology/objects/InstallationAdvisorProposal.ts",
+      "sha256": "bd6732982b99a0a4ea292dc30bf33341172c23d23e3d144fa76990f9d709aa04"
+    },
+    {
+      "path": "sdk/ontology/objects/InstallationPhase.ts",
+      "sha256": "c9d58b49271b8b162c617cfdb7c3e343a243911154971246a02a6bc08ef01b30"
+    },
+    {
+      "path": "sdk/ontology/objects/InstallationProject.ts",
+      "sha256": "c13a9e60a9f6876392aecfc3aef7a3c42a2e8967a0494313642b4a07e9e7349c"
+    },
+    {
+      "path": "sdk/ontology/objects/UnresolvedConcern.ts",
+      "sha256": "271c4881a29084d23d405203313d849135af7afcc34e77e1b0f1b7c42208f55d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
