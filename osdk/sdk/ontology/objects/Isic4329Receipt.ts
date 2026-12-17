@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstallationProject } from './InstallationProject.js';
-import type { HazmatSurvey } from './HazmatSurvey.js';
-import type { FallProtectionPlan } from './FallProtectionPlan.js';
-import type { UnresolvedConcern } from './UnresolvedConcern.js';
-import type { InstallationAdvisorProposal } from './InstallationAdvisorProposal.js';
+import type { Isic4329SchemeEntry } from './Isic4329SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstallationPhase {
+export namespace Isic4329Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorGateStatus'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'startedAt'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly blockedPhase: $SingleLinkAccessor<UnresolvedConcern>;
-    readonly parentProject: $SingleLinkAccessor<InstallationProject>;
-    readonly requiredFallProtectionPlans: FallProtectionPlan.ObjectSet;
-    readonly requiredHazmatSurveys: HazmatSurvey.ObjectSet;
-    readonly targetPhase: $SingleLinkAccessor<InstallationAdvisorProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4329SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace InstallationPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,33 +70,39 @@ export namespace InstallationPhase {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorGateStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorGateStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RootCid'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeEntryId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,38 +115,44 @@ export namespace InstallationPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstallationPhase, InstallationPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4329Receipt, Isic4329Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallationPhase.Props = keyof InstallationPhase.Props,
-  > = $Osdk.Instance<InstallationPhase, OPTIONS, K>;
+    K extends keyof Isic4329Receipt.Props = keyof Isic4329Receipt.Props,
+  > = $Osdk.Instance<Isic4329Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstallationPhase.Props = keyof InstallationPhase.Props,
+    K extends keyof Isic4329Receipt.Props = keyof Isic4329Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstallationPhase extends $ObjectTypeDefinition {
+export interface Isic4329Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstallationPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4329Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstallationPhase.ObjectSet;
-    props: InstallationPhase.Props;
-    linksType: InstallationPhase.Links;
-    strictProps: InstallationPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InstallationPhase';
-    description: 'A discrete phase within an installation project, tracked through the governor pipeline (proposal, scheduling, pre-work survey, execution coordination, completion flagging).';
-    displayName: 'Installation Phase';
+    objectSet: Isic4329Receipt.ObjectSet;
+    props: Isic4329Receipt.Props;
+    linksType: Isic4329Receipt.Links;
+    strictProps: Isic4329Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4329Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4329.';
+    displayName: 'ISIC-4329 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,24 @@ export interface InstallationPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blockedPhase: $ObjectMetadata.Link<UnresolvedConcern, false>;
-      parentProject: $ObjectMetadata.Link<InstallationProject, false>;
-      requiredFallProtectionPlans: $ObjectMetadata.Link<FallProtectionPlan, true>;
-      requiredHazmatSurveys: $ObjectMetadata.Link<HazmatSurvey, true>;
-      targetPhase: $ObjectMetadata.Link<InstallationAdvisorProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4329SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +193,6 @@ export interface InstallationPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,33 +205,39 @@ export interface InstallationPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorGateStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      governorGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'ReceiptId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RootCid'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeEntryId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,22 +250,28 @@ export interface InstallationPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InstallationPhase';
+    rid: 'ri.Isic4329Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InstallationPhase = {
+export const Isic4329Receipt = {
   type: 'object',
-  apiName: 'InstallationPhase',
+  apiName: 'Isic4329Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstallationPhase',
+    rid: 'ri.Isic4329Receipt',
   },
-} satisfies InstallationPhase & { internalDoNotUseMetadata: { rid: string } } as InstallationPhase;
+} satisfies Isic4329Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4329Receipt;
